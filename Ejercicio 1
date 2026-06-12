@@ -1,0 +1,119 @@
+
+Piso1 = {"101": "Juan Vélez", 
+         "102": "María Soto"}
+
+Piso2 = {"201": "Pedro Rojas", 
+         "202": "Ana Díaz"}
+
+Piso3 = {"301": "Carlos Pérez", 
+         "302": "Claudia Torres"}
+
+Piso4 = {"401": "José González", 
+         "402": "Camila Muñoz"}
+
+
+residencia = {1: Piso1, 2: Piso2, 3: Piso3, 4: Piso4}
+
+
+while True:
+    print("\n=========================================")
+    print("Bienvenido al portal de residencia 'La doña'")
+    print("=========================================")
+    print("Por favor, ingrese una de las opciones:")
+    print("1) Mostrar propietario depto específico")
+    print("2) Modificar el residente de un departamento")
+    print("3) Añadir un dpto a la lista")
+    print("4) Eliminar un dpto de la lista")
+    print("5) Revisar todos los residentes de un piso")
+    print("6) Mostrar cuántos departamentos hay en un piso")
+    print("7) Mostrar solo los nombres de un piso")
+    print("8) Salir")
+
+    opcion = int(input("\nSeleccione una opción: "))
+    print("-" * 40) 
+
+
+    if opcion == 1:
+        num_piso = int(input("Ingrese el número de piso (1-4): "))
+        if num_piso in residencia:
+            dpto = input("Ingrese el número de departamento: ")
+            if dpto in residencia[num_piso]:
+                print( f"Dueño departamento {dpto}: {residencia[num_piso][dpto]}")
+            else:
+                print("El departamento no existe en este piso.")
+        else:
+            print("Piso inválido.")
+
+    elif opcion == 2:
+        num_piso = int(input("Ingrese el número de piso (1-4): "))
+        if num_piso in residencia:
+            dpto = input("Ingrese el número de departamento a modificar: ")
+            if dpto in residencia[num_piso]:
+                nuevo_nombre = input("Ingrese el nombre del nuevo residente: ")
+                residencia[num_piso][dpto] = nuevo_nombre
+                print(f"¡Piso {num_piso} actualizado con éxito!")
+            else:
+                print("El departamento no existe.")
+        else:
+            print("Piso inválido.")
+
+   
+    elif opcion == 3:
+        num_piso = int(input("Ingrese el número de piso (1-4): "))
+        if num_piso in residencia:
+            dpto = input("Ingrese el nuevo número de departamento: ")
+            nuevo_nombre = input("Ingrese el nombre del propietario: ")
+            residencia[num_piso][dpto] = nuevo_nombre
+            print(f"¡Departamento {dpto} añadido al Piso {num_piso}!")
+        else:
+            print("Piso inválido.")
+
+    
+    elif opcion == 4:
+        num_piso = int(input("Ingrese el número de piso (1-4): "))
+        if num_piso in residencia:
+            dpto = input("Ingrese el departamento a eliminar: ")
+            if dpto in residencia[num_piso]:
+                del residencia[num_piso][dpto]
+                print(f"Departamento {dpto} eliminado correctamente.")
+            else:
+                print("El departamento no existe.")
+        else:
+            print("Piso inválido.")
+
+
+    elif opcion == 5:
+        num_piso = int(input("Ingrese el número de piso (1-4): "))
+        if num_piso in residencia:
+            print(f"Departamentos Piso {num_piso}:")
+            for dpto, dueño in residencia[num_piso].items():
+                print(f"{dpto} : {dueño}")
+        else:
+            print("Piso inválido.")
+
+   
+    elif opcion == 6:
+        num_piso = int(input("Ingrese el número de piso (1-4): "))
+        if num_piso in residencia:
+            cantidad = len(residencia[num_piso])
+            print(f"Cantidad de departamentos en Piso {num_piso}: {cantidad}")
+        else:
+            print("Piso inválido.")
+
+   
+    elif opcion == 7:
+        num_piso = int(input("Ingrese el número de piso (1-4): "))
+        if num_piso in residencia:
+            print(f"Propietarios Piso {num_piso}:")
+            for dueño in residencia[num_piso].values():
+                print(dueño)
+        else:
+            print("Piso inválido.")
+
+  
+    elif opcion == 8:
+        print("Gracias por usar el portal de residencia 'La doña'")
+        break  
+
+    else:
+        print("Opción no válida, intente nuevamente.")
